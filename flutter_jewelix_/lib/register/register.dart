@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_jewelix_/email%20verification/email_verification.dart';
 
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
@@ -358,13 +359,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                     );
 
                                   } else {
-
-                                    ScaffoldMessenger.of(context)
-                                        .showSnackBar(
-                                      const SnackBar(
-                                        content: Text(
-                                          "Registration Successful",
-                                        ),
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) =>
+                                            const EmailVerificationScreen(),
                                       ),
                                     );
                                   }

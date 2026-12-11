@@ -1,9 +1,15 @@
 
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_cropper/image_cropper.dart';
 
 class ImagePreviewScreen extends StatefulWidget {
-  const ImagePreviewScreen({super.key});
+  final String? imagePath;
+
+  const ImagePreviewScreen({
+    super.key,
+    this.imagePath,
+  });
 
   @override
   State<ImagePreviewScreen> createState() =>
@@ -23,6 +29,14 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
 
   String currentImageUrl =
       'https://images.unsplash.com/photo-1605100804763-247f67b3557e';
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.imagePath != null && widget.imagePath!.isNotEmpty) {
+      currentImageUrl = widget.imagePath!;
+    }
+  }
 
   // Rotate Image
   void rotateImage() {
@@ -174,42 +188,62 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                             child: RotatedBox(
                               quarterTurns: rotation,
 
-                              child: Image.network(
-                                currentImageUrl,
-                                fit: BoxFit.contain,
-                                width: double.infinity,
-                                height: double.infinity,
+                              child: currentImageUrl.startsWith('http')
+                                  ? Image.network(
+                                      currentImageUrl,
+                                      fit: BoxFit.contain,
+                                      width: double.infinity,
+                                      height: double.infinity,
 
-                                loadingBuilder: (
-                                  context,
-                                  child,
-                                  loadingProgress,
-                                ) {
-                                  if (loadingProgress == null) {
-                                    return child;
-                                  }
+                                      loadingBuilder: (
+                                        context,
+                                        child,
+                                        loadingProgress,
+                                      ) {
+                                        if (loadingProgress == null) {
+                                          return child;
+                                        }
 
-                                  return const Center(
-                                    child: CircularProgressIndicator(
-                                      color: Color(0xFF003FAD),
+                                        return const Center(
+                                          child: CircularProgressIndicator(
+                                            color: Color(0xFF003FAD),
+                                          ),
+                                        );
+                                      },
+
+                                      errorBuilder: (
+                                        context,
+                                        error,
+                                        stackTrace,
+                                      ) {
+                                        return const Center(
+                                          child: Icon(
+                                            Icons.broken_image,
+                                            size: 45,
+                                            color: Colors.grey,
+                                          ),
+                                        );
+                                      },
+                                    )
+                                  : Image.file(
+                                      File(currentImageUrl),
+                                      fit: BoxFit.contain,
+                                      width: double.infinity,
+                                      height: double.infinity,
+                                      errorBuilder: (
+                                        context,
+                                        error,
+                                        stackTrace,
+                                      ) {
+                                        return const Center(
+                                          child: Icon(
+                                            Icons.broken_image,
+                                            size: 45,
+                                            color: Colors.grey,
+                                          ),
+                                        );
+                                      },
                                     ),
-                                  );
-                                },
-
-                                errorBuilder: (
-                                  context,
-                                  error,
-                                  stackTrace,
-                                ) {
-                                  return const Center(
-                                    child: Icon(
-                                      Icons.broken_image,
-                                      size: 45,
-                                      color: Colors.grey,
-                                    ),
-                                  );
-                                },
-                              ),
                             ),
                           ),
                         ),

@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_jewelix_/navigation/main_navigation_screen.dart';
 
 class EmailVerificationScreen extends StatefulWidget {
   const EmailVerificationScreen({super.key});
@@ -283,14 +284,13 @@ class _EmailVerificationScreenState
                                     );
 
                                   } else {
-
-                                    ScaffoldMessenger.of(context)
-                                        .showSnackBar(
-                                      const SnackBar(
-                                        content: Text(
-                                          "Verification code submitted",
-                                        ),
+                                    Navigator.pushAndRemoveUntil(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) =>
+                                            const MainNavigationScreen(),
                                       ),
+                                      (route) => false,
                                     );
                                   }
                                 },

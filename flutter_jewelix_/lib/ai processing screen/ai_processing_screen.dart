@@ -1,5 +1,6 @@
 
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 
@@ -244,42 +245,8 @@ class _AIProcessingScreenState extends State<AIProcessingScreen>
                         fit: StackFit.expand,
                         children: [
 
-                          // Network Image
-                          Image.network(
-                            jewelleryImage,
-                            fit: BoxFit.cover,
-                            width: double.infinity,
-                            height: 280,
-
-                            loadingBuilder: (
-                              context,
-                              child,
-                              loadingProgress,
-                            ) {
-                              if (loadingProgress == null) {
-                                return child;
-                              }
-
-                              return const Center(
-                                child: CircularProgressIndicator(),
-                              );
-                            },
-
-                            errorBuilder: (
-                              context,
-                              error,
-                              stackTrace,
-                            ) {
-                              return const ColoredBox(
-                                color: Color(0xFFDCE2E5),
-                                child: Icon(
-                                  Icons.diamond,
-                                  size: 65,
-                                  color: Colors.grey,
-                                ),
-                              );
-                            },
-                          ),
+                          // Preview Image (network or local file)
+                          _buildAnalysisImage(),
 
                           // Scanning Line
                           AnimatedBuilder(
@@ -465,6 +432,52 @@ class _AIProcessingScreenState extends State<AIProcessingScreen>
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildAnalysisImage() {
+    final targetPath = widget.imagePath.isNotEmpty
+        ? widget.imagePath
+        : jewelleryImage;
+
+    if (targetPath.startsWith('http')) {
+      return Image.network(
+        targetPath,
+        fit: BoxFit.cover,
+        width: double.infinity,
+        height: 280,
+        loadingBuilder: (context, child, loadingProgress) {
+          if (loadingProgress == null) return child;
+          return const Center(child: CircularProgressIndicator());
+        },
+        errorBuilder: (context, error, stackTrace) {
+          return const ColoredBox(
+            color: Color(0xFFDCE2E5),
+            child: Icon(
+              Icons.diamond,
+              size: 65,
+              color: Colors.grey,
+            ),
+          );
+        },
+      );
+    }
+
+    return Image.file(
+      File(targetPath),
+      fit: BoxFit.cover,
+      width: double.infinity,
+      height: 280,
+      errorBuilder: (context, error, stackTrace) {
+        return const ColoredBox(
+          color: Color(0xFFDCE2E5),
+          child: Icon(
+            Icons.diamond,
+            size: 65,
+            color: Colors.grey,
+          ),
+        );
+      },
     );
   }
 

@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_jewelix_/logout/logout.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -400,7 +401,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                         child: OutlinedButton.icon(
                           onPressed: () {
-                            showLogoutDialog(context);
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const LogoutScreen(),
+                              ),
+                            );
                           },
 
                           icon: const Icon(

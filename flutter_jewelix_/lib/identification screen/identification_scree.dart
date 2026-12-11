@@ -118,11 +118,26 @@ class IdentificationResultScreen extends StatelessWidget {
                         width: 64,
                         color: const Color(0xFFE2E6E8),
 
-                        child: imagePath != null
-                            ? Image.file(
-                                File(imagePath!),
-                                fit: BoxFit.cover,
-                              )
+                        child: imagePath != null && imagePath!.isNotEmpty
+                            ? (imagePath!.startsWith('http')
+                                ? Image.network(
+                                    imagePath!,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (_, _, _) => const Icon(
+                                      Icons.diamond,
+                                      size: 35,
+                                      color: Color(0xFF65758B),
+                                    ),
+                                  )
+                                : Image.file(
+                                    File(imagePath!),
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (_, _, _) => const Icon(
+                                      Icons.diamond,
+                                      size: 35,
+                                      color: Color(0xFF65758B),
+                                    ),
+                                  ))
                             : const Icon(
                                 Icons.diamond,
                                 size: 35,
@@ -320,6 +335,10 @@ class IdentificationResultScreen extends StatelessWidget {
                                 "Jewellery saved to Vault!",
                               ),
                             ),
+                          );
+                          Navigator.popUntil(
+                            context,
+                            (route) => route.isFirst,
                           );
                         },
 

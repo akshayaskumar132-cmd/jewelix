@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_jewelix_/login/login.dart';
 
 class LogoutScreen extends StatelessWidget {
   const LogoutScreen({super.key});
@@ -218,7 +219,7 @@ class LogoutScreen extends StatelessWidget {
                               showDialog(
                                 context: context,
 
-                                builder: (context) {
+                                builder: (dialogContext) {
                                   return AlertDialog(
                                     title: const Text(
                                       "Confirm Logout",
@@ -233,23 +234,21 @@ class LogoutScreen extends StatelessWidget {
 
                                       TextButton(
                                         onPressed: () {
-                                          Navigator.pop(context);
+                                          Navigator.pop(dialogContext);
                                         },
                                         child: const Text("Cancel"),
                                       ),
 
                                       TextButton(
                                         onPressed: () {
-                                          Navigator.pop(context);
-
-                                          // Add Firebase logout here
-                                          ScaffoldMessenger.of(context)
-                                              .showSnackBar(
-                                            const SnackBar(
-                                              content: Text(
-                                                "Logged out successfully",
-                                              ),
+                                          Navigator.pop(dialogContext);
+                                          Navigator.pushAndRemoveUntil(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (_) =>
+                                                  const LoginScreen(),
                                             ),
+                                            (route) => false,
                                           );
                                         },
                                         child: const Text(

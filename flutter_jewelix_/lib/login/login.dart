@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_jewelix_/navigation/main_navigation_screen.dart';
 import 'package:flutter_jewelix_/password/password.dart';
 import 'package:flutter_jewelix_/register/register.dart';
 
@@ -273,12 +274,11 @@ class _LoginScreenState extends State<LoginScreen> {
                                       ),
                                     );
                                   } else {
-                                    ScaffoldMessenger.of(context)
-                                        .showSnackBar(
-                                      const SnackBar(
-                                        content: Text(
-                                          "Login button clicked",
-                                        ),
+                                    Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) =>
+                                            const MainNavigationScreen(),
                                       ),
                                     );
                                   }
@@ -331,12 +331,11 @@ class _LoginScreenState extends State<LoginScreen> {
                               height: 40,
                               child: OutlinedButton.icon(
                                 onPressed: () {
-                                  ScaffoldMessenger.of(context)
-                                      .showSnackBar(
-                                    const SnackBar(
-                                      content: Text(
-                                        "Biometric login selected",
-                                      ),
+                                  Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) =>
+                                          const MainNavigationScreen(),
                                     ),
                                   );
                                 },

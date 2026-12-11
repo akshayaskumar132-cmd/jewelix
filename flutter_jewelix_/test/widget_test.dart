@@ -1,30 +1,38 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:flutter_jewelix_/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-   
+  testWidgets('BottomNavigationBar switches between connected screens',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // Initial tab: Dashboard
+    expect(find.text('Home Dashboard'), findsOneWidget);
+    expect(find.text('Identify & Catalog Piece'), findsOneWidget);
+    expect(find.byType(BottomNavigationBar), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    // Tap Scan tab
+    await tester.tap(find.text('Scan'));
+    await tester.pumpAndSettle();
+    expect(find.text('Scan & Identify'), findsOneWidget);
+    expect(find.text('Scan with Macro Camera'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Tap Low Stock tab
+    await tester.tap(find.text('Low Stock'));
+    await tester.pumpAndSettle();
+    expect(find.text('Low Stock Overview'), findsWidgets);
+    expect(find.text('18k Hinged Bangles'), findsOneWidget);
+
+    // Tap Recent tab
+    await tester.tap(find.text('Recent'));
+    await tester.pumpAndSettle();
+    expect(find.text('Recently Added Jewellery'), findsOneWidget);
+    expect(find.text('Recently Added'), findsOneWidget);
+
+    // Tap back to Dashboard tab
+    await tester.tap(find.text('Dashboard'));
+    await tester.pumpAndSettle();
+    expect(find.text('Home Dashboard'), findsOneWidget);
   });
 }

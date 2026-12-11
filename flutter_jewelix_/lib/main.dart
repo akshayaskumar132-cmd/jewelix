@@ -1,29 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:flutter_jewelix_/ai%20processing%20screen/ai_processing_screen.dart';
-import 'package:flutter_jewelix_/camera%20capture%20screen/camera_capture_screen.dart';
-import 'package:flutter_jewelix_/dashboard/dashboard_screen.dart';
-import 'package:flutter_jewelix_/email%20verification/email_verification.dart';
-import 'package:flutter_jewelix_/gallery%20_screen/gallery_screen.dart';
-import 'package:flutter_jewelix_/identification%20screen/identification_scree.dart';
-import 'package:flutter_jewelix_/image%20screen/image_preview_screen.dart';
-import 'package:flutter_jewelix_/login/login.dart';
-import 'package:flutter_jewelix_/logout/logout.dart';
-import 'package:flutter_jewelix_/password/password.dart';
-import 'package:flutter_jewelix_/profile%20management/profile_management.dart';
-import 'package:flutter_jewelix_/recently%20added%20screen/recently_added_screen.dart';
-import 'package:flutter_jewelix_/register/register.dart';
-import 'package:flutter_jewelix_/stock/low_stock.dart';
-void main(){
-  runApp(Myapp());
+import 'package:flutter_jewelix_/navigation/main_navigation_screen.dart';
+import 'package:flutter_jewelix_/splash/splash_screen.dart';
+import 'package:flutter_jewelix_/welcome%20screen/welcome_screen.dart';
+
+void main() {
+  runApp(const MyApp());
 }
-class Myapp extends StatelessWidget {
-  const new({super.key});
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: AIProcessingScreen(imagePath: 'https://lh3.googleusercontent.com/rd-aida/ALJJyrAt0eM2rS2shUrhG5svUFSCI143uvF2vhQ4vtsESk9YzB2GJSbqkY0fwEHePay85PvDj4fUXByHZqlBK2GsaMw_x9d0v7SRDsH0TCqnIwgvoYOhARYTcJoV9l9Xnb_d6CSBa4T0eDRf8vJXZmljx85kmQ8WET4oiTe2hn1__1sIdWhkmlzxokgK87rmhEiQuN-MUIuY23dYsM8PytqTjlRlggqYdO4xV1Y7WKn6E19oGAlanhaciIAWe7EquD-BD2UgqAWqPfTbo8MEf38laBCvreGISDOicdtAlewKy5-vP2Vu00crhusQVot3NXNqyMPyd13gjGh2IdGClw_g3rtzi8mAk8lNmklFMCKmnrKvOkPa5XiIG2jT2HGOV7iUSEa0mwMiUbBB7tzEq4Raht3dFOQfd9shC9_8owh1Wc81KueLhfmRGggmu-_G-He1GUCwFyKw6iQamOPrRCH7bDBKI1H651yZq5qKx7alVXExKpwJfTb1gqr_lycrz73Op8AbP-LVlrBlG9dqRrvXMHy_jjZyFv67kvL_9KTw1cXrG5JrFOqYkxRKtYWVWn5wrzs3Kdo4Qu0srdLwOQWjIcc7PyGGLXpX7o4Qoxc4xSfs6LSYrU02dBwv6eskTccy6rqNykc0b7xhchanwuTe1jMJziT4EuGommCGzapBewlNZZBzq0Ht3LD3iq4ioLtLw3TZrYvm0PFm2l5RVKXT-fYAEuoBF6bQxbVFDqPIGDP_GB7JX4OIUcQUI5jJRAJl1kri1xedlc6Rb5D6lVOtPcSP5McDM-ikRAEmZEow7LLv24T7z4FSTH9CUVF3wZEGRvjOhLkOKpnJaCnBjSyqegXWZVqnqsAXbkJUV0qTAJK0-Yvdb6A1ruxSJQOaNx3gUIDpQOBwvcdUIYM1C-4ee-_mrW7o-uRaGGplI7FpLGMOgbz-1-dvee6g6W1PAa5r5vOhCUobfywj3X-4VFeraEoBh9ZiJQlUMyLpynaYycL-bJdC8KgIfERkt8_Yk-ZWkwBqdydLM9Z9AJjreado2b-UpgsELPGRpWZfbC0uwVoPzb19Ok19DkCaCwSKkVW_p1biDaqsDxbXwfIFbpOmObGM-Oyg0PR3b62IapnPZspNEbjSrKp6jpgHD99Yfg2YZUDn0Dqs9FPSotc4CkgHtvOxrr8TgxXXNTh2bXsVrPf5bZnbA-yVUu2h-F1y9bzNpjELXydG4oYxbiE1qgBf4MyIn6djNMbquCDEECDV8a46XMCAZrJl8XlZBenhbWimb_HmynL-fFjTNCxMIDmYIyZF_5UCRN7VHyZCmY31Yz1Abrf7BLR6IDvpaywnZbjqbQWUBRk_OYroUzC7nsHbYb2uyAHUemkJjjqzHvsHucLzGDaxxleCWPbzU9Pb--W1C1rPSY_wwLCsTRbi67pYD_rvzlCuDnzyd7SNuXEVEVWPo-7sjn2fBEb6dDL7O8wOiKoVDtd1xRGl6QO2lS4vf6wcwqW6Zhx4spGzMfa71fbjBYd3vVqre8fMmJOQxv0j5NhUwnvO7r1IC-Q4cTZ_W27bgBjkbXV11TEvyCSvg1w6MhUZlJpL9YOLCUo-mgieajeRqJ7Obv92S-OfdwRMERYJ2jvmehSLjwxZcOrPe2Dmae08YBtcNVa0eYsAU6TNzIrKb7MKY4G9d4QaalG6ximJX8gXK_ybRDGhRsg1mNT01EA9Ch3FByq2cRjJ5RNsaaSmtupTNl1rppJ7BerHwXOyxvivEzXedmSCfJkJVPWPKLWMROnfcfJEG44g_vi_tSSs08_ZD3eOBy7hEP1QjOWJrBQzb7gMh-f7DUMnmQY=s512',),
+    return const MaterialApp(
+      home: SplashScreen(),
       debugShowCheckedModeBanner: false,
     );
   }

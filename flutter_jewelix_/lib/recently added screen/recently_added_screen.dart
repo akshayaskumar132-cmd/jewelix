@@ -1,8 +1,18 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_jewelix_/identification%20screen/identification_scree.dart';
+import 'package:flutter_jewelix_/navigation/main_navigation_screen.dart';
+import 'package:flutter_jewelix_/profile%20management/profile_management.dart';
 
 class RecentlyAddedScreen extends StatefulWidget {
-  const RecentlyAddedScreen({super.key});
+  final bool showShell;
+  final ValueChanged<int>? onTabSelected;
+
+  const RecentlyAddedScreen({
+    super.key,
+    this.showShell = true,
+    this.onTabSelected,
+  });
 
   @override
   State<RecentlyAddedScreen> createState() =>
@@ -72,90 +82,101 @@ class _RecentlyAddedScreenState
     }).toList();
   }
 
+  void _navigateToTab(int index) {
+    if (widget.onTabSelected != null) {
+      widget.onTabSelected!(index);
+      return;
+    }
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (_) => MainNavigationScreen(initialIndex: index),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFF191A20),
+    final content = Container(
+      margin: const EdgeInsets.fromLTRB(8, 2, 8, 0),
+      padding: const EdgeInsets.all(12),
 
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF191A20),
-        elevation: 0,
-        title: const Text(
-          "Recently Added Jewellery",
-          style: TextStyle(fontSize: 15),
-        ),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF9F8FD),
+        borderRadius: BorderRadius.circular(10),
       ),
 
-      body: SafeArea(
-        child: Container(
-          margin: const EdgeInsets.fromLTRB(8, 2, 8, 0),
-          padding: const EdgeInsets.all(12),
+      child: Column(
+        children: [
 
-          decoration: BoxDecoration(
-            color: const Color(0xFFF9F8FD),
-            borderRadius: BorderRadius.circular(10),
-          ),
-
-          child: Column(
+          // Header
+          Row(
             children: [
 
-              // Header
-              Row(
-                children: [
+              Container(
+                height: 28,
+                width: 28,
+                decoration: BoxDecoration(
+                  color: primaryBlue,
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: const Icon(
+                  Icons.diamond,
+                  color: Colors.white,
+                  size: 18,
+                ),
+              ),
 
-                  Container(
-                    height: 28,
-                    width: 28,
-                    decoration: BoxDecoration(
-                      color: primaryBlue,
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                    child: const Icon(
-                      Icons.diamond,
-                      color: Colors.white,
-                      size: 18,
-                    ),
-                  ),
+              const SizedBox(width: 8),
 
-                  const SizedBox(width: 8),
-
-                  const Expanded(
-                    child: Column(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "CaratLens",
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Text(
-                          "VANCE ESTATE · CL-0482",
-                          style: TextStyle(
-                            fontSize: 8,
-                            color: Colors.black54,
-                            letterSpacing: 0.5,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  const CircleAvatar(
-                    radius: 14,
-                    backgroundColor: Color(0xFFF0EFF7),
-                    child: Text(
-                      "EV",
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment:
+                      CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "CaratLens",
                       style: TextStyle(
-                        fontSize: 9,
-                        color: Colors.black87,
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
-                  ),
-                ],
+                    Text(
+                      "VANCE ESTATE · CL-0482",
+                      style: TextStyle(
+                        fontSize: 8,
+                        color: Colors.black54,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                  ],
+                ),
               ),
+
+              InkWell(
+                borderRadius: BorderRadius.circular(14),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const ProfileScreen(),
+                    ),
+                  );
+                },
+                child: const CircleAvatar(
+                  radius: 14,
+                  backgroundColor: Color(0xFFF0EFF7),
+                  child: Text(
+                    "EV",
+                    style: TextStyle(
+                      fontSize: 9,
+                      color: Colors.black87,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
 
               const Divider(height: 18),
 
@@ -294,52 +315,68 @@ class _RecentlyAddedScreenState
                       ),
               ),
 
-              // Bottom Navigation
-              Container(
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  border: Border(
-                    top: BorderSide(
-                      color: Color(0xFFE0DFE5),
+              // Bottom Navigation (only when shown standalone)
+              if (widget.showShell)
+                Container(
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    border: Border(
+                      top: BorderSide(
+                        color: Color(0xFFE0DFE5),
+                      ),
                     ),
                   ),
+
+                  child: Row(
+                    mainAxisAlignment:
+                        MainAxisAlignment.spaceAround,
+                    children: [
+
+                      bottomNavItem(
+                        Icons.dashboard_outlined,
+                        "Dashboard",
+                        0,
+                      ),
+
+                      bottomNavItem(
+                        Icons.center_focus_strong,
+                        "Scan",
+                        1,
+                      ),
+
+                      bottomNavItem(
+                        Icons.inventory_2_outlined,
+                        "Low Stock",
+                        2,
+                      ),
+
+                      bottomNavItem(
+                        Icons.access_time_filled,
+                        "Recent",
+                        3,
+                      ),
+                    ],
+                  ),
                 ),
-
-                child: Row(
-                  mainAxisAlignment:
-                      MainAxisAlignment.spaceAround,
-                  children: [
-
-                    bottomNavItem(
-                      Icons.dashboard_outlined,
-                      "Dashboard",
-                      0,
-                    ),
-
-                    bottomNavItem(
-                      Icons.center_focus_strong,
-                      "Scan",
-                      1,
-                    ),
-
-                    bottomNavItem(
-                      Icons.inventory_2_outlined,
-                      "Low Stock",
-                      2,
-                    ),
-
-                    bottomNavItem(
-                      Icons.access_time_filled,
-                      "Recent",
-                      3,
-                    ),
-                  ],
-                ),
-              ),
             ],
           ),
+        );
+
+    if (!widget.showShell) {
+      return content;
+    }
+
+    return Scaffold(
+      backgroundColor: const Color(0xFF191A20),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF191A20),
+        elevation: 0,
+        title: const Text(
+          "Recently Added Jewellery",
+          style: TextStyle(fontSize: 15),
         ),
       ),
+      body: SafeArea(child: content),
     );
   }
 
@@ -510,6 +547,18 @@ class _RecentlyAddedScreenState
               },
               child: const Text("Close"),
             ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(context);
+                Navigator.push(
+                  this.context,
+                  MaterialPageRoute(
+                    builder: (_) => const IdentificationResultScreen(),
+                  ),
+                );
+              },
+              child: const Text("View Appraisal"),
+            ),
           ],
         );
       },
@@ -531,12 +580,7 @@ class _RecentlyAddedScreenState
         });
 
         if (index != 3) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text("$label selected"),
-              duration: const Duration(seconds: 1),
-            ),
-          );
+          _navigateToTab(index);
         }
       },
 

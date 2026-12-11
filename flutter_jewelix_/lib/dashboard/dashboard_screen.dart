@@ -1,8 +1,19 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_jewelix_/identification%20screen/identification_scree.dart';
+import 'package:flutter_jewelix_/navigation/main_navigation_screen.dart';
+import 'package:flutter_jewelix_/navigation/scan_flow.dart';
+import 'package:flutter_jewelix_/profile%20management/profile_management.dart';
 
 class DashboardScreen extends StatefulWidget {
-  const DashboardScreen({super.key});
+  final bool showShell;
+  final ValueChanged<int>? onTabSelected;
+
+  const DashboardScreen({
+    super.key,
+    this.showShell = true,
+    this.onTabSelected,
+  });
 
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
@@ -14,97 +25,108 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   final Color primaryBlue = const Color(0xFF003FAD);
 
+  void _navigateToTab(int index) {
+    if (widget.onTabSelected != null) {
+      widget.onTabSelected!(index);
+      return;
+    }
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (_) => MainNavigationScreen(initialIndex: index),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFF191A20),
+    final content = Container(
+      margin: const EdgeInsets.fromLTRB(12, 2, 12, 0),
+      padding: const EdgeInsets.all(12),
 
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF191A20),
-        elevation: 0,
-        title: const Text(
-          "Home Dashboard",
-          style: TextStyle(fontSize: 15),
-        ),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF9F8FD),
+        borderRadius: BorderRadius.circular(10),
       ),
 
-      body: SafeArea(
-        child: Container(
-          margin: const EdgeInsets.fromLTRB(12, 2, 12, 0),
-          padding: const EdgeInsets.all(12),
+      child: Column(
+        children: [
 
-          decoration: BoxDecoration(
-            color: const Color(0xFFF9F8FD),
-            borderRadius: BorderRadius.circular(10),
-          ),
+          // Main Dashboard Content
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
 
-          child: Column(
-            children: [
-
-              // Main Dashboard Content
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  // Header
+                  Row(
                     children: [
 
-                      // Header
-                      Row(
-                        children: [
+                      Container(
+                        height: 29,
+                        width: 29,
+                        decoration: BoxDecoration(
+                          color: primaryBlue,
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                        child: const Icon(
+                          Icons.diamond,
+                          color: Colors.white,
+                          size: 18,
+                        ),
+                      ),
 
-                          Container(
-                            height: 29,
-                            width: 29,
-                            decoration: BoxDecoration(
-                              color: primaryBlue,
-                              borderRadius: BorderRadius.circular(5),
-                            ),
-                            child: const Icon(
-                              Icons.diamond,
-                              color: Colors.white,
-                              size: 18,
-                            ),
-                          ),
+                      const SizedBox(width: 8),
 
-                          const SizedBox(width: 8),
-
-                          const Expanded(
-                            child: Column(
-                              crossAxisAlignment:
-                                  CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "CaratLens",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 13,
-                                  ),
-                                ),
-                                Text(
-                                  "VANCE ESTATE · CL-0482",
-                                  style: TextStyle(
-                                    fontSize: 8,
-                                    color: Colors.black54,
-                                    letterSpacing: 0.5,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-
-                          CircleAvatar(
-                            radius: 14,
-                            backgroundColor: const Color(0xFFF0EFF7),
-                            child: const Text(
-                              "EV",
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment:
+                              CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "CaratLens",
                               style: TextStyle(
-                                fontSize: 9,
-                                color: Colors.black87,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 13,
                               ),
                             ),
-                          ),
-                        ],
+                            Text(
+                              "VANCE ESTATE · CL-0482",
+                              style: TextStyle(
+                                fontSize: 8,
+                                color: Colors.black54,
+                                letterSpacing: 0.5,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
+
+                      InkWell(
+                        borderRadius: BorderRadius.circular(14),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const ProfileScreen(),
+                            ),
+                          );
+                        },
+                        child: const CircleAvatar(
+                          radius: 14,
+                          backgroundColor: Color(0xFFF0EFF7),
+                          child: Text(
+                            "EV",
+                            style: TextStyle(
+                              fontSize: 9,
+                              color: Colors.black87,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
 
                       const Divider(height: 18),
 
@@ -163,9 +185,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                     height: 38,
                                     child: ElevatedButton.icon(
                                       onPressed: () {
-                                        showMessage(
-                                          "Scan Piece selected",
-                                        );
+                                        ScanFlow.startCameraScan(context);
                                       },
 
                                       icon: const Icon(
@@ -198,9 +218,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                     height: 38,
                                     child: OutlinedButton.icon(
                                       onPressed: () {
-                                        showMessage(
-                                          "Upload selected",
-                                        );
+                                        ScanFlow.startGalleryUpload(context);
                                       },
 
                                       icon: const Icon(
@@ -265,7 +283,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       // Low Stock Alerts
                       InkWell(
                         onTap: () {
-                          showMessage("Low Stock Alerts selected");
+                          _navigateToTab(2);
                         },
 
                         child: Container(
@@ -351,7 +369,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
                           TextButton(
                             onPressed: () {
-                              showMessage("View all pieces selected");
+                              _navigateToTab(3);
                             },
                             child: const Text(
                               "View all",
@@ -392,51 +410,67 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
               ),
 
-              // Bottom Navigation Bar
-              Container(
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  border: Border(
-                    top: BorderSide(
-                      color: Color(0xFFE0DFE5),
+              // Bottom Navigation Bar (only when shown standalone)
+              if (widget.showShell)
+                Container(
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    border: Border(
+                      top: BorderSide(
+                        color: Color(0xFFE0DFE5),
+                      ),
                     ),
                   ),
+
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+
+                      bottomNavItem(
+                        Icons.dashboard,
+                        "Dashboard",
+                        0,
+                      ),
+
+                      bottomNavItem(
+                        Icons.center_focus_strong,
+                        "Scan",
+                        1,
+                      ),
+
+                      bottomNavItem(
+                        Icons.inventory_2_outlined,
+                        "Low Stock",
+                        2,
+                      ),
+
+                      bottomNavItem(
+                        Icons.history,
+                        "Recent",
+                        3,
+                      ),
+                    ],
+                  ),
                 ),
-
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-
-                    bottomNavItem(
-                      Icons.dashboard,
-                      "Dashboard",
-                      0,
-                    ),
-
-                    bottomNavItem(
-                      Icons.center_focus_strong,
-                      "Scan",
-                      1,
-                    ),
-
-                    bottomNavItem(
-                      Icons.inventory_2_outlined,
-                      "Low Stock",
-                      2,
-                    ),
-
-                    bottomNavItem(
-                      Icons.history,
-                      "Recent",
-                      3,
-                    ),
-                  ],
-                ),
-              ),
             ],
           ),
+        );
+
+    if (!widget.showShell) {
+      return content;
+    }
+
+    return Scaffold(
+      backgroundColor: const Color(0xFF191A20),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF191A20),
+        elevation: 0,
+        title: const Text(
+          "Home Dashboard",
+          style: TextStyle(fontSize: 15),
         ),
       ),
+      body: SafeArea(child: content),
     );
   }
 
@@ -509,7 +543,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
   ) {
     return InkWell(
       onTap: () {
-        showMessage("$name selected");
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const IdentificationResultScreen(),
+          ),
+        );
       },
 
       child: Container(
@@ -618,7 +657,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         });
 
         if (index != 0) {
-          showMessage("$label page selected");
+          _navigateToTab(index);
         }
       },
 
